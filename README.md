@@ -32,7 +32,7 @@ Reproducible PyTorch pipeline for continuous facial age estimation (`[1.0, 110.0
 
 3. Validate the generated submission CSV:
    ```bash
- python verify_submission.py submission.csv
+   python verify_submission.py submission.csv
 
 Dataset & Checkpoints Policy
 To keep the repository lightweight and reproducible, raw image datasets and trained model weights (checkpoints_optimal_v3/*.pt) are excluded from version control. Running train_pipeline.py generates checkpoints and out-of-fold logs locally in the working directory.
