@@ -25,11 +25,13 @@ Reproducible PyTorch pipeline for continuous facial age estimation (`[1.0, 110.0
    
 
 1. Run training and 4x TTA inference:
+   ```bash
    python train_pipeline.py
    
 (Searches /kaggle/input/datasets/mdgolammahbub/age-prediction-dataset, /kaggle/input, or the current working directory . for training.csv, sample-solution.csv, and image folders.)
 
 2. Validate the generated submission CSV:
+   ```bash
  python verify_submission.py submission.csv
 
 Dataset & Checkpoints Policy
