@@ -3,8 +3,8 @@
 Reproducible PyTorch pipeline for continuous facial age estimation (`[1.0, 110.0]` years) combining **ConvNeXt-Small** and **EfficientNet-V2-S** backbones with multi-seed 5-fold stratified cross-validation, out-of-fold ensemble blending, linear calibration checking, and 4x test-time augmentation (TTA).
 
 ## Benchmark Results
-* **Public Submission Baseline:** `4.88` RMSE
-* **5-Fold Out-of-Fold (OOF) Validation:** `5.1008` RMSE
+- **Public Submission Baseline:** `4.88` RMSE
+- **5-Fold Out-of-Fold (OOF) Validation:** `5.1008` RMSE
 
 ## Methodology Overview
 1. **Data Discovery & Integrity Audit:** Automatically locates `training.csv`, `sample-solution.csv`, and image assets, deduplicates entries, verifies image readability via Pillow (`verify()` + EXIF orientation normalization), and filters corrupted files.
@@ -14,21 +14,22 @@ Reproducible PyTorch pipeline for continuous facial age estimation (`[1.0, 110.0
 5. **4x TTA Inference & Fallback:** Averages predictions across 4 test-time views (original, horizontal flip, `+5%` brightness, and brightened horizontal flip) across all saved fold/seed checkpoints, falling back to the training median age for any unmatched IDs.
 
 ## Repository Files
-* `train_pipeline.py` — End-to-end training, 5-fold OOF evaluation, blend/calibration search, and 4x TTA submission generation (`submission.csv` and `oof_optimal_v3.csv`).
-* `verify_submission.py` — Standalone verification script checking row count (`96`), exact column schema (`Image, Age`), absence of `NaN`/infinite values, and valid age bounds (`[1.0, 110.0]`).
-* `requirements.txt` — Core Python dependencies (`numpy`, `pandas`, `pillow`, `scikit-learn`, `torch`, `torchvision`, `timm`).
+- `train_pipeline.py` — End-to-end training, 5-fold OOF evaluation, blend/calibration search, and 4x TTA submission generation (`submission.csv` and `oof_optimal_v3.csv`).
+- `verify_submission.py` — Standalone verification script checking row count (`96`), exact column schema (`Image, Age`), absence of `NaN`/infinite values, and valid age bounds (`[1.0, 110.0]`).
+- `requirements.txt` — Core Python dependencies (`numpy`, `pandas`, `pillow`, `scikit-learn`, `torch`, `torchvision`, `timm`).
 
 ## Setup & Usage
-
 1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
+   
 
 1. Run training and 4x TTA inference:
    python train_pipeline.py
+   
 (Searches /kaggle/input/datasets/mdgolammahbub/age-prediction-dataset, /kaggle/input, or the current working directory . for training.csv, sample-solution.csv, and image folders.)
 
-2. Validate the generated submission CSV:
+3. Validate the generated submission CSV:
    python verify_submission.py submission.csv
 
 Dataset & Checkpoints Policy
