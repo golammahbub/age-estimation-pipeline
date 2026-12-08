@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+checkpoints_optimal_v3/
+*.pt
+*.pth
+data/
+dataset/
+*.jpg
+*.jpeg
+*.png
+submission*.csv
